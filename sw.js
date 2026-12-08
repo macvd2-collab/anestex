@@ -1,5 +1,5 @@
 /* Anestex: rede primeiro para o app, cache para abrir sem internet. */
-var CACHE = 'anestex-v19';
+var CACHE = 'anestex-v20';
 var INDEX = new URL('./index.html', self.registration.scope).href;
 var ROOT = self.registration.scope;
 var ASSETS = [INDEX,'./manifest.webmanifest','./icon.svg',

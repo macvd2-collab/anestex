@@ -132,6 +132,14 @@ td.num{text-align:right;font-weight:700;color:var(--acc)}
 .protocol ol{margin:0;padding-left:21px}
 .protocol li+li{margin-top:7px}
 .protocol a{color:var(--acc)}
+.bronchospasm-protocol ul{margin:0;padding-left:21px}
+.bronchospasm-protocol p{margin:8px 0}
+.bronchospasm-protocol h3{margin:14px 0 5px;font-size:15px}
+.bronchospasm-protocol table{margin:9px 0 12px}
+.bronchospasm-protocol tbody th{color:var(--tx);text-transform:none;letter-spacing:0}
+.bronchospasm-protocol .card .acc{margin-top:12px}
+.bronchospasm-protocol .card .protocol-link{margin-bottom:0}
+.bronchospasm-protocol .card .flag:last-child{margin-bottom:0}
 .dose{color:var(--acc);font-weight:800;font-variant-numeric:tabular-nums}
 .mut{color:var(--mut)} .sm{font-size:12.5px}
 
@@ -628,7 +636,7 @@ var EMG = [
 /* VERSAO — mantenha igual ao CACHE do sw.js. Aparece no rodape da aba
    Seguranca para dar para saber, olhando o aparelho, se ele esta na
    versao corrigida ou numa copia velha presa no cache. */
-var APP = {v:'v19', data:'08/dez/2026'};
+var APP = {v:'v20', data:'08/dez/2026'};
 
 var S = {peso:70, altura:170, sexo:'M', gtt:20, fav:[], hbIni:12, hbMin:7, pesoTs:0};
 try{ Object.assign(S, JSON.parse(localStorage.getItem('anestex')||'{}')); }catch(e){}
@@ -1596,68 +1604,113 @@ function renderEmg(){
 
 function renderBronchospasm(el){
   el.innerHTML=`
-    <article class="protocol">
+    <article class="protocol bronchospasm-protocol">
       <h1>Broncoespasmo intraoperatório</h1>
       <p class="mut sm">Adulto sob anestesia</p>
-      <div class="flag d"><div><b>Broncoespasmo com hipotensão súbita ou suspeita de anafilaxia</b><br>
-        Inicie adrenalina e reposição volêmica imediatamente. Suspenda o agente suspeito. A ausência de sinais cutâneos não exclui anafilaxia.</div></div>
-      ${protocolButton('anaphylaxis')}
 
       <section class="card">
-        <h2>Agora</h2>
-        <ol>
-          <li><b>Peça ajuda, pause o estímulo cirúrgico e administre O₂ a 100%.</b></li>
-          <li><b>Cheque tubo e circuito.</b> Procure dobra, mordida, intubação seletiva, obstrução e secreção. Passe sonda de aspiração e examine o tórax.</li>
-          <li><b>Aprofunde a anestesia se a hemodinâmica permitir.</b> Considere sevoflurano ou propofol titulado. Evite desflurano.</li>
-          <li><b>Administre salbutamol no circuito.</b> Reduza a frequência respiratória e prolongue a expiração. Vigie auto-PEEP e aprisionamento aéreo.</li>
-        </ol>
+        <h2>1. Confirmar o diagnóstico</h2>
+        <ul>
+          <li>Exclua causa mecânica: tubo dobrado, mordido, seletivo ou com secreção. Passe sonda de aspiração.</li>
+          <li>Pense em anafilaxia, pneumotórax, aspiração e edema pulmonar.</li>
+          <li>Capnografia em “barbatana” e pressão de pico elevada, por si sós, não confirmam broncoespasmo.</li>
+        </ul>
+        <div class="flag d"><div><b>Hipotensão + broncoespasmo: trate como anafilaxia até prova em contrário.</b> Use a dose de adrenalina para o grau da reação.</div></div>
+        ${protocolButton('anaphylaxis')}
       </section>
 
-      <details class="acc"><summary>Diagnóstico e ventilação</summary><div class="body">
-        <p>Pressão de pico alta e capnografia em barbatana sugerem obstrução, mas não confirmam broncoespasmo. Tórax silencioso pode indicar obstrução grave.</p>
-        <p>Considere anafilaxia, pneumotórax, aspiração, edema pulmonar e problemas no dispositivo de via aérea.</p>
-        <p>Use frequência baixa e tempo expiratório suficiente para o fluxo retornar a zero. Uma relação I:E de 1:3–1:4 pode servir de ponto de partida. Considere hipercapnia permissiva conforme o contexto. Hipotensão súbita também pode resultar de hiperinsuflação dinâmica.</p>
-      </div></details>
+      <section class="card">
+        <h2>2. Medidas imediatas</h2>
+        <ul>
+          <li><b>FiO₂ a 100%.</b></li>
+          <li>Aprofunde o plano com sevoflurano ou propofol em bolus se a hemodinâmica permitir. Evite desflurano.</li>
+          <li>Use FR baixa e I:E de 1:3–1:4. Aceite hipercapnia quando apropriado e vigie auto-PEEP.</li>
+          <li>Administre salbutamol pelo circuito.</li>
+        </ul>
+      </section>
 
-      <details class="acc"><summary>Salbutamol no circuito</summary><div class="body">
-        <p><b>Spray de 100 mcg/jato com espaçador.</b> Uma referência perioperatória sugere começar com pelo menos 8 jatos em paciente intubado. Reavalie a resposta clínica após a rodada e escale conforme a gravidade.</p>
-        <p>Instale o espaçador no ramo inspiratório antes do Y. Verifique se há filtro HME entre a saída do aerossol e o paciente. Agite antes de cada jato e dispare <b>um por vez no início da inspiração</b>. Na ventilação manual, sincronize com a insuflação e aguarde a expiração completa.</p>
-        <p>Com doses repetidas, monitore frequência, ritmo, sinais de isquemia e potássio.</p>
-      </div></details>
+      <section class="card">
+        <h2>3. Salbutamol · spray com espaçador no circuito</h2>
+        <ul>
+          <li><b>Inicie com 8–10 jatos</b> (100 mcg/jato), 1 por inspiração ou a cada 2–3 ciclos. Agite entre os jatos.</li>
+          <li><b>Resposta pobre:</b> reavalie a técnica e a resposta. Considere mais 5–10 jatos, até 15–20 na rodada, conforme a tolerância.</li>
+          <li>Se necessário, repita a rodada a cada <b>15–20 min</b>. Se houver deterioração, reavalie e escale sem aguardar a próxima rodada.</li>
+          <li><b>Não dispare vários jatos na mesma inspiração.</b></li>
+        </ul>
+        <p><b>No balão (técnica preferida neste roteiro):</b> agite o spray, pressione o êmbolo no início da insuflação e insufle devagar, com volume adequado. Faça pausa de 3–5 s se tolerada e permita expiração completa.</p>
+        <p><b>No ventilador:</b> dispare no início da inspiração. Use pausa inspiratória se tolerada, preservando o tempo expiratório.</p>
+        <p><b>Limites:</b> taquicardia, arritmia e alteração de ST. Em uso repetido, cheque K⁺.</p>
+      </section>
 
-      <details class="acc"><summary>Adrenalina e suspeita de anafilaxia</summary><div class="body">
-        <p><b>Broncoespasmo isolado grave e refratário.</b> Considere adrenalina IV lenta e titulada sob monitorização. O QRH cita 10–100 mcg no adulto, conforme resposta e gravidade.</p>
-        <p><b>Anafilaxia perioperatória no adulto, com acesso e monitorização.</b> Doses IV iniciais da ANZAAG/ANZCA: 10–20 mcg no grau 2 ou 50–100 mcg no grau 3. Reavalie a cada 1–2 min e titule. Inicie cristaloide em paralelo e prepare infusão precocemente se houver necessidade de bolus repetidos.</p>
-        <p><b>Suspeita de anafilaxia sem acesso IV ou sem monitorização hemodinâmica.</b> 0,5 mg IM na face anterolateral da coxa, repetível a cada 5 min se necessário, enquanto se obtêm acesso e monitorização.</p>
-        <p><b>Parada cardiorrespiratória.</b> Inicie RCP e siga o protocolo de suporte avançado. A dose de adrenalina em PCR no adulto é 1 mg IV/IO.</p>
-      </div></details>
+      <section class="card">
+        <h2>4. Adrenalina IV · bolus e infusão</h2>
+        <div class="flag d"><div><b>Este esquema de bolus e bomba é para broncoespasmo grave isolado.</b> Se houver suspeita de anafilaxia, use de imediato as doses da reação, ao fim desta seção.</div></div>
 
-      <details class="acc"><summary>Diluições e conversão para a bomba</summary><div class="body">
-        <p>Para a <b>dose de infusão já prescrita</b>, multiplique mcg/kg/min × peso em kg × 60 e divida pela concentração final em mcg/mL.</p>
-        <table>
-          <thead><tr><th scope="col">Adrenalina / volume final</th><th scope="col">Concentração</th><th scope="col">Fator*</th></tr></thead>
+        <h3>Fase 1 · Bolus para obter resposta</h3>
+        <ol>
+          <li><b>10 mcg IV</b> = <b>1 mL</b> da solução de 1 mg em 100 mL finais de SF (10 mcg/mL). Confirme a concentração e rotule a seringa de bolus.</li>
+          <li><b>Reavalie em 1–2 min:</b> pressão de pico, curva da capnografia, SpO₂ e frequência cardíaca.</li>
+          <li>Se a resposta for insuficiente, repita. Pode titular para <b>20 mcg</b> (2 mL) e depois até <b>50 mcg</b> (5 mL), conforme resposta e frequência cardíaca. Monitore ECG e pressão arterial.</li>
+        </ol>
+        <div class="flag w"><div><b>Idoso ou coronariopata:</b> no broncoespasmo isolado, comece com 10 mcg e vigie alterações de ST.</div></div>
+
+        <h3>Quando passar para a bomba</h3>
+        <p>Prepare a bomba quando começar a precisar de bolus repetidos. Inicie a infusão se o efeito do bolus passar e o broncoespasmo voltar, ou se já foram necessários <b>2–3 bolus</b> e a resposta segue insuficiente. O bolus inicial dá o efeito rápido. A bomba sustenta esse efeito.</p>
+
+        <h3>Fase 2 · Infusão para sustentar a resposta</h3>
+        <p>Use a <b>mesma concentração</b> do bolus, 1 mg em 100 mL finais de SF = <b>10 mcg/mL</b>, em preparo identificado para a bomba. Confira a concentração antes de programar.</p>
+        <p><b>mL/h = dose em mcg/kg/min × peso em kg × 6.</b></p>
+        <table aria-label="Velocidades da bomba para adrenalina a 10 mcg/mL">
+          <thead><tr><th scope="col">Dose (mcg/kg/min)</th><th scope="col">60 kg</th><th scope="col">70 kg</th><th scope="col">80 kg</th></tr></thead>
           <tbody>
-            <tr><td>1 mg / 100 mL</td><td>10 mcg/mL</td><td>6</td></tr>
-            <tr><td>2 mg / 100 mL ou 1 mg / 50 mL</td><td>20 mcg/mL</td><td>3</td></tr>
-            <tr><td>4 mg / 250 mL</td><td>16 mcg/mL</td><td>3,75</td></tr>
+            <tr><th scope="row">0,02 · início</th><td>7,2 mL/h</td><td>8,4 mL/h</td><td>9,6 mL/h</td></tr>
+            <tr><th scope="row">0,05</th><td>18 mL/h</td><td>21 mL/h</td><td>24 mL/h</td></tr>
+            <tr><th scope="row">0,1 · teto deste esquema</th><td>36 mL/h</td><td>42 mL/h</td><td>48 mL/h</td></tr>
           </tbody>
         </table>
-        <p class="mut sm">* mL/h = dose em mcg/kg/min × peso em kg × fator.</p>
-        <p><b>Exemplo de cálculo.</b> Para 70 kg e 0,05 mcg/kg/min: 21 mL/h na solução de 10 mcg/mL, 10,5 mL/h na de 20 mcg/mL ou cerca de 13,1 mL/h na de 16 mcg/mL.</p>
-        <p>Use a concentração padronizada no serviço. Identifique a solução, faça dupla checagem da bomba e confira a via de infusão.</p>
-      </div></details>
+        <ul>
+          <li><b>Inicie em 0,02–0,05 mcg/kg/min.</b> Titule a cada 3–5 min pela mecânica ventilatória e pela resposta hemodinâmica. Ao melhorar, reduza gradualmente até desligar.</li>
+          <li>Use linha exclusiva ou conexão em Y bem próxima ao cateter. Veia periférica calibrosa por curto período, sob vigilância. Para infusão prolongada, use acesso central.</li>
+        </ul>
 
-      <details class="acc"><summary>Adjuvantes na refratariedade</summary><div class="body">
-        <p><b>Cetamina.</b> Pode ajudar a aprofundar a anestesia e broncodilatar. O QRH cita 20 mg IV em bolus no adulto.</p>
-        <p><b>Sulfato de magnésio.</b> Considere 2 g IV em 20 min. Para obter 2 g: 4 mL da solução a 50% ou 20 mL da solução a 10%, antes de diluir. Evite bolus rápido. Vigie hipotensão e bloqueio neuromuscular residual.</p>
-        <p><b>Hidrocortisona.</b> Considere 200 mg IV no broncoespasmo grave conforme o contexto. O efeito é tardio. Na anafilaxia, corticoide não faz parte do tratamento inicial de rotina.</p>
-      </div></details>
+        <details class="acc"><summary>Outras concentrações para infusão</summary><div class="body">
+          <ul>
+            <li><b>20 mcg/mL:</b> 2 mg em 100 mL finais ou 1 mg em 50 mL finais. mL/h = dose × peso × 3. Para 70 kg a 0,05 mcg/kg/min: 10,5 mL/h.</li>
+            <li><b>16 mcg/mL:</b> 4 mg em 250 mL finais, se for o padrão da UTI. mL/h = dose × peso × 3,75.</li>
+          </ul>
+        </div></details>
+
+        <h3>Suspeita de anafilaxia ou PCR</h3>
+        <ul>
+          <li><b>Anafilaxia grau 2:</b> 10–20 mcg IV.</li>
+          <li><b>Anafilaxia grau 3 (choque):</b> 50–100 mcg IV. Repita conforme a resposta e prepare infusão cedo.</li>
+          <li><b>Anafilaxia sem acesso IV:</b> 0,3–0,5 mg IM na face anterolateral da coxa.</li>
+          <li><b>PCR:</b> 1 mg conforme o protocolo de suporte avançado.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Adjuvantes · refratário</h2>
+        <ul>
+          <li><b>Cetamina 0,5–1 mg/kg IV:</b> broncodilata e aprofunda o plano.</li>
+          <li><b>Sulfato de magnésio 2 g IV em 100 mL de SF, em 20 min.</b> Para obter 2 g: 4 mL da solução a 50% ou 20 mL da solução a 10%. Nunca em bolus rápido. É um adjuvante de benefício modesto.</li>
+          <li><b>Hidrocortisona 200 mg IV ou metilprednisolona 1–2 mg/kg IV.</b> Efeito em 4–6 h. Administre cedo quando indicado: ajuda a reduzir recaídas em exacerbação asmática e não tem efeito de resgate imediato.</li>
+        </ul>
+        <div class="flag w"><div><b>Magnésio:</b> pode causar hipotensão e prolongar o bloqueio neuromuscular. Confira o TOF antes de extubar.</div></div>
+        <div class="flag d"><div><b>Anafilaxia:</b> corticoide não é rotina inicial e nunca deve atrasar a adrenalina.</div></div>
+      </section>
+
+      <section class="card">
+        <h2>Resumo</h2>
+        <p>Excluir causa mecânica → FiO₂ a 100% e aprofundar → salbutamol com técnica correta → adrenalina 10 mcg titulada no broncoespasmo isolado refratário → cetamina, magnésio e corticoide como adjuvantes.</p>
+      </section>
 
       <details class="acc"><summary>Referências clínicas</summary><div class="body">
-        <p><a href="https://anaesthetists.org/Portals/0/PDFs/QRH/QRH_3-4_Bronchospasm_v3_June%202023.pdf?ver=2023-06-23-141010-760" target="_blank" rel="noopener">Association of Anaesthetists · QRH Bronchospasm (2023)</a></p>
+        <p><a href="https://anaesthetists.org/Guidelines-and-publications/Quick-reference-handbook/PDF-version" target="_blank" rel="noopener">Association of Anaesthetists · QRH, seção 3-4 Bronchospasm (2023)</a></p>
         <p><a href="https://www.anzca.edu.au/safety-and-advocacy/standards-of-practice/perioperative-anaphylaxis-management-guidelines" target="_blank" rel="noopener">ANZAAG/ANZCA · Anafilaxia perioperatória (2022)</a></p>
         <p><a href="https://doi.org/10.31480/2330-4871/112" target="_blank" rel="noopener">Bohringer et al. · Broncoespasmo perioperatório (2020)</a></p>
         <p><a href="https://doi.org/10.1186/s13613-023-01147-4" target="_blank" rel="noopener">Consenso sobre aerossóis na ventilação mecânica (2023)</a></p>
+        <p><a href="https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=188" target="_blank" rel="noopener">GINA · Corticoides na exacerbação asmática (2026)</a></p>
       </div></details>
     </article>`;
 }
