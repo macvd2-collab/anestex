@@ -126,7 +126,7 @@ td.num{text-align:right;font-weight:700;color:var(--acc)}
 .protocol-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
   padding:13px 14px;margin-bottom:12px;background:var(--card);color:var(--tx);border:1px solid var(--acc);
   border-radius:13px;font-size:15px;font-weight:700;cursor:pointer}
-.protocol-link::after{content:'›';color:var(--acc);font-size:23px;line-height:1}
+.protocol-link::after{content:'';width:8px;height:8px;flex:none;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:rotate(45deg)}
 .protocol h1{font-size:22px;line-height:1.2;margin:0 0 4px}
 .protocol .flag{margin-bottom:12px}
 .protocol ol{margin:0;padding-left:21px}
@@ -280,7 +280,7 @@ var DB = [
  note:'Infusão 0,01–0,3 mcg/kg/min (beta baixo, alfa alto). Anafilaxia IM 0,01 mg/kg (máx 0,5 mg). PCR 1 mg. Bolus EV hipotensão grave 10–100 mcg. Vigiar taqui, isquemia, hiperlactatemia (efeito beta-2).'},
 {n:'Adrenalina — anafilaxia (BIC)',en:'Adrenaline — anaphylaxis infusion',cat:'Inotrópicos',amp:'1 mg/mL (1:1.000) → diluir',
  inf:{lo:0.05,hi:0.3,u:'mcg/kg/min',cM:4,cV:100,cU:'mg'},
- note:'INFUSÃO EM BOMBA na anafilaxia refratária — depois de já ter dado adrenalina IM.\n\nFaixa: 0,05 a 0,3 mcg/kg/min, titulada pela pressão e pela ventilação. Iniciar na mínima e subir a cada 2–3 min enquanto houver hipotensão ou broncoespasmo. Sem teto rígido: em choque refratário pode passar de 0,3 — o limite é o efeito, não o número.\n\nAntes da bomba: adrenalina IM 0,5 mg na face lateral da coxa (criança 0,01 mg/kg, máx 0,5), repetida a cada 5–10 min. Se houver colapso, bolus EV de 10–100 mcg titulado enquanto a bomba é montada.\n\nVolume é tão decisivo quanto a droga: 20 mL/kg de cristaloide em bolus, repetido — a vasoplegia da anafilaxia é intensa e a adrenalina sozinha não sustenta.\n\nRefratária apesar da infusão: vasopressina 1–2 U, glucagon 1–5 mg se o paciente usa betabloqueador, azul de metileno 1,5–2 mg/kg. Suspender o agente suspeito (BNM, látex, antibiótico, clorexidina, contraste, coloide). Triptase em 1 h, 4 h e basal 24 h.'},
+ note:'Calculadora de infusão. Confirme a concentração preparada e a dose prescrita. Na sala operatória, use adrenalina titulada conforme gravidade e via apropriada, com cristaloide em paralelo. Consulte Emergência → Anafilaxia perioperatória para bolus, infusão, refratariedade e cuidados pós-crise.'},
 {n:'Dobutamina',en:'Dobutamine',cat:'Inotrópicos',amp:'250 mg/20 mL (12,5 mg/mL)',
  inf:{lo:2.5,hi:20,u:'mcg/kg/min',cM:250,cV:250,cU:'mg'},
  note:'2,5–10 mcg/kg/min. Beta-1+beta-2: aumenta débito, reduz RVS — pode derrubar PAM em hipovolêmico. Choque cardiogênico/baixo débito. Tolerância em 48–72 h. Arritmogênica.'},
@@ -490,7 +490,7 @@ var DB = [
  note:'Antissialagogo e antibradicárdico que não cruza a barreira hematoencefálica (sem sedação/confusão). Com neostigmina: 0,2 mg por 1 mg. Bradicardia: 0,2–0,4 mg.'},
 {n:'Hidrocortisona',en:'Hydrocortisone',cat:'Diversos',amp:'Pó 100/500 mg → 50 mg/mL',
  bol:{lo:2,hi:4,u:'mg/kg',cap:200},
- note:'Anafilaxia e insuficiência adrenal: 100–200 mg EV (2–4 mg/kg). NÃO é droga de resgate imediato — a adrenalina é; o corticoide age em 4–6 h e serve para reduzir a reação bifásica. Broncoespasmo grave: mesma dose.'},
+ note:'Efeito tardio. Na anafilaxia, a adrenalina é o tratamento inicial. A hidrocortisona pode ser considerada após o tratamento inicial em choque ou broncoespasmo refratário. Consulte o protocolo da indicação, inclusive para insuficiência adrenal.'},
 {n:'Naloxona',en:'Naloxone',cat:'Diversos',amp:'0,4 mg/mL',
  inf:{lo:0.25,hi:5,u:'mcg/kg/h',cM:2,cV:100,cU:'mg'},bol:{lo:0.5,hi:2,u:'mcg/kg'},
  note:'Reverter depressão respiratória: titular 40–80 mcg (diluir 0,4 mg em 10 mL). Meia-vida curta — renarcotização é a regra; manter infusão de 0,25–5 mcg/kg/h. Prurido de opioide neuroaxial: 0,25–1 mcg/kg/h. Reversão abrupta: dor, HAS, edema pulmonar.'},
@@ -523,7 +523,7 @@ var DB = [
  note:'0,25–1 g/kg em 15–30 min. Hipertensão intracraniana, proteção renal, glaucoma. Usar filtro (cristaliza). Vigiar osmolaridade (<320), volemia e potássio. Cuidado em ICC.'},
 {n:'Intralipid 20%',en:'Intralipid 20%',cat:'Diversos',amp:'Emulsão 20%',
  bol:{lo:1.5,hi:1.5,u:'mL/kg'},
- note:'Toxicidade por anestésico local (LAST): bolus 1,5 mL/kg em 2–3 min → 0,25 mL/kg/min. Repetir bolus até 2× e dobrar infusão se instável. Máx ~12 mL/kg na 1ª hora. Ver aba Emergência.'},
+ note:'Toxicidade por anestésico local (LAST): bolus 1,5 mL/kg em 2–3 min → 0,25 mL/kg/min. Repetir bolus até 2× e dobrar infusão se instável. Limite cumulativo de 12 mL/kg. Consulte Emergência → LAST para o esquema por faixa de peso e os ajustes de ressuscitação.'},
 {n:'Octreotida',en:'Octreotide',cat:'Diversos',amp:'50/100 mcg/mL',
  inf:{lo:25,hi:50,u:'mcg/h',cM:1200,cV:100,cU:'mcg'},bol:{lo:0.7,hi:0.7,u:'mcg/kg'},
  note:'Varizes/hemorragia digestiva: bolus 50 mcg → 25–50 mcg/h. Análogo da somatostatina; também em fístula pancreática e acromegalia. Bradicardia, hiperglicemia.'}
@@ -553,7 +553,7 @@ var SETS = [
 {n:'Cesárea / raquianestesia',d:['Fenilefrina','Ocitocina','Efedrina'],obs:'Fenilefrina em infusão profilática 0,25–0,5 mcg/kg/min reduz náusea e preserva pH fetal. Ocitocina em bolus lento de 1–3 UI após o nascimento, seguido de manutenção.'},
 {n:'Hipotensão controlada',d:['Nitroprussiato de sódio','Esmolol','Nitroglicerina'],obs:'Associar betabloqueador reduz a dose de nitroprussiato e evita taquicardia reflexa. Vigiar dose cumulativa de nitroprussiato (cianeto).'},
 {n:'Emergência hipertensiva',d:['Esmolol','Labetalol','Nitroglicerina','Hidralazina'],obs:'Reduzir PAM em 20–25% na primeira hora (exceto dissecção de aorta, onde a meta é mais agressiva). Na dissecção: betabloqueador ANTES do vasodilatador.'},
-{n:'Anafilaxia',d:['Adrenalina — anafilaxia (BIC)','Adrenalina','Hidrocortisona','Salbutamol','Vasopressina'],obs:'Adrenalina IM 0,5 mg é o primeiro gesto — nunca esperar a bomba. Montar a infusão (0,05–0,3 mcg/kg/min) se houver hipotensão ou broncoespasmo persistentes após 2 doses IM. Volume 20 mL/kg em bolus, repetido. Corticoide e anti-histamínico são adjuvantes tardios, nunca substitutos. Refratária: vasopressina, glucagon se betabloqueado, azul de metileno.'},
+{n:'Anafilaxia',d:['Adrenalina — anafilaxia (BIC)','Adrenalina','Hidrocortisona','Salbutamol','Vasopressina'],obs:'Na sala operatória, trate de imediato com adrenalina pela via apropriada e cristaloide. Consulte o protocolo para doses por gravidade, via IM e refratariedade.'},
 {n:'Broncoespasmo',d:['Salbutamol','Adrenalina','Cetamina','Sulfato de magnésio'],obs:'O₂ a 100%, checar via aérea e circuito, aprofundar se a hemodinâmica permitir e administrar salbutamol. Na suspeita de anafilaxia, iniciar tratamento imediatamente.'},
 {n:'Bloqueio neuromuscular',d:['Rocurônio','Cisatracúrio','Sugamadex','Neostigmina'],obs:'Monitorização com TOF obrigatória. Rocurônio por peso ideal. Reverter só com TOF-count ≥2 se usar neostigmina; sugamadex reverte rocurônio/vecurônio em qualquer profundidade.'}
 ];
@@ -564,6 +564,7 @@ var SETS = [
 function D(v,u){ return '<span class="dose">'+fmt(v)+' '+(u||'mg')+'</span>'; }
 var EMG = [
 {t:'⚡ Parada cardiorrespiratória',open:true,f:function(p){return ''+
+ '<p><b>Suspeita de toxicidade por anestésico local?</b> Abra o protocolo LAST acima. O esquema de adrenalina é específico.</p>'+
  '<p><b>Adrenalina</b> — 1 mg EV a cada 3–5 min (criança 0,01 mg/kg = '+D(Math.min(0.01*p,1))+', teto 1 mg).</p>'+
  '<p><b>Amiodarona</b> — 300 mg na FV/TV refratária, depois 150 mg (criança 5 mg/kg = '+D(5*p)+').</p>'+
  '<p><b>Lidocaína</b> (alternativa) — '+D(1.5*p)+' (1–1,5 mg/kg), depois 0,5–0,75 mg/kg.</p>'+
@@ -571,16 +572,6 @@ var EMG = [
  '<p><b>Bicarbonato 8,4%</b> — '+D(p,'mEq')+' (1 mEq/kg) só em hipercalemia, acidose documentada ou tricíclico.</p>'+
  '<p><b>Gluconato de cálcio 10%</b> — '+D(30*p)+' (30 mg/kg) em hipercalemia, hipocalcemia ou intoxicação por BCC.</p>'+
  '<p class="mut sm">Compressões 100–120/min, 5–6 cm, troca a cada 2 min. 5H/5T: hipovolemia, hipóxia, H⁺, hipo/hipercalemia, hipotermia · pneumotórax, tamponamento, toxinas, trombose coronariana e pulmonar.</p>';}},
-
-{t:'🩸 Toxicidade por anestésico local (LAST)',f:function(p){
- var b=1.5*p,i=0.25*p,mx=12*p; return ''+
- '<div class="flag d"><div><b>Parar a injeção.</b> Chamar ajuda, pedir o kit de lipídeo, O₂ 100% e via aérea.</div></div>'+
- '<p><b>Intralipid 20% — bolus</b>: '+D(b,'mL')+' (1,5 mL/kg) em 2–3 min.</p>'+
- '<p><b>Infusão</b>: '+D(i,'mL')+'/min (0,25 mL/kg/min) ≈ '+D(i*60,'mL')+'/h.</p>'+
- '<p>Instável: repetir bolus até 2× e dobrar a infusão para '+D(i*2,'mL')+'/min.</p>'+
- '<p><b>Máximo</b> na 1ª hora: '+D(mx,'mL')+' (12 mL/kg).</p>'+
- '<p><b>Adrenalina</b> em doses reduzidas: <span class="dose">≤ '+fmt(p)+' mcg</span> (≤1 mcg/kg) por vez.</p>'+
- '<p class="mut sm">EVITAR vasopressina, BCC, betabloqueador e lidocaína como antiarrítmico. Propofol NÃO substitui o lipídeo. RCP prolongada — recuperação pode passar de 1 h; considerar ECMO precoce. Monitorizar 4–6 h (12 h se houve instabilidade).</p>';}},
 
 {t:'🔥 Hipertermia maligna',f:function(p){
  var d1=2.5*p; return ''+
@@ -590,15 +581,6 @@ var EMG = [
  '<p><b>3.</b> Resfriamento ativo até 38 °C. Tratar hipercalemia e acidose.</p>'+
  '<p><b>4.</b> Diurese >2 mL/kg/h (rabdomiólise). Vigiar CPK, mioglobinúria, coagulopatia, arritmia.</p>'+
  '<p class="mut sm">NÃO associar bloqueador de canal de cálcio ao dantroleno. Manter 1 mg/kg 6/6 h por 24–48 h em UTI.</p>';}},
-
-{t:'🫁 Anafilaxia perioperatória',f:function(p){ return ''+
- '<p><b>Adrenalina é primeira linha</b> — IM na face lateral da coxa <span class="dose">0,5 mg</span> (criança 0,01 mg/kg = '+D(Math.min(0.01*p,0.5))+', teto 0,5), repetir a cada 5–10 min.</p>'+
- '<p><b>Infusão em bomba</b> (após IM, se persistir): <span class="dose">0,05 – 0,3 mcg/kg/min</span> = '+D(0.05*p*60,'mcg')+' a '+D(0.3*p*60,'mcg')+' por hora.</p>'+'<div class="flag i"><div><b>Na diluição 4 mg em 100 mL</b> (40 mcg/mL), para '+fmt(p,p%1===0?0:1)+' kg:<br>iniciar em <b>'+fmt(0.05*p*60/40)+' mL/h</b> e titular até <b>'+fmt(0.3*p*60/40)+' mL/h</b>. Abra <i>Adrenalina — anafilaxia (BIC)</i> nas Drogas para recalcular em qualquer diluição.</div></div>'+'<p><b>Bolus EV</b> se colapso: 10–100 mcg titulado enquanto a bomba é montada.</p>'+
- '<p><b>Volume</b> — cristaloide '+D(20*p,'mL')+' (20 mL/kg), frequentemente repetido.</p>'+
- '<p><b>Suspender</b> o agente suspeito: BNM, látex, antibiótico, clorexidina, contraste, coloide.</p>'+
- '<p><b>Adjuvantes</b> (nunca antes da adrenalina): hidrocortisona '+D(4*p)+' · anti-histamínico · salbutamol.</p>'+
- '<p><b>Refratária</b>: vasopressina 1–2 U, glucagon 1–5 mg se betabloqueado, azul de metileno '+D(1.75*p)+' (1,5–2 mg/kg).</p>'+
- '<p class="mut sm">Triptase em 1 h, 4 h e basal (24 h). Investigação alergológica em 4–6 semanas.</p>';}},
 
 {t:'⚠️ Hipercalemia aguda',f:function(p){ return ''+
  '<p><b>1. Gluconato de cálcio 10%</b> — '+D(30*p)+' ou 10–20 mL em 5 min. Estabiliza membrana; não reduz o K. Repetir se ECG persistir alterado.</p>'+
@@ -646,7 +628,7 @@ var EMG = [
 /* VERSAO — mantenha igual ao CACHE do sw.js. Aparece no rodape da aba
    Seguranca para dar para saber, olhando o aparelho, se ele esta na
    versao corrigida ou numa copia velha presa no cache. */
-var APP = {v:'v18', data:'08/dez/2026'};
+var APP = {v:'v19', data:'08/dez/2026'};
 
 var S = {peso:70, altura:170, sexo:'M', gtt:20, fav:[], hbIni:12, hbMin:7, pesoTs:0};
 try{ Object.assign(S, JSON.parse(localStorage.getItem('anestex')||'{}')); }catch(e){}
@@ -720,7 +702,7 @@ function concPerMl(cM,cU,cV){
 /* ================================================================
    ROTEAMENTO
    ================================================================ */
-var R = {tab:'drg', cat:null, set:null, q:'', calcs:{}, bronchospasm:false};
+var R = {tab:'drg', cat:null, set:null, q:'', calcs:{}, protocol:null};
 var VIEWS = ['drg','sets','fav','seg','trf','emg'];
 var viewState = {};
 var renderedKey = null;
@@ -731,7 +713,7 @@ function currentViewKey(){
   if(calc) return 'calc:'+R.tab+':'+calc.cs.drug+':'+calc.sub;
   if(R.tab==='drg' && R.cat) return 'drg:'+R.cat;
   if(R.tab==='sets' && R.set) return 'sets:'+R.set.n;
-  if(R.tab==='emg' && R.bronchospasm) return 'emg:bronchospasm';
+  if(R.tab==='emg' && R.protocol) return 'emg:'+R.protocol;
   return R.tab;
 }
 
@@ -752,7 +734,7 @@ function writeNav(){
   try{
     localStorage.setItem('anestex_nav', JSON.stringify({
       tab:R.tab, cat:R.cat, set:R.set?R.set.n:null, q:R.q,
-      calcs:R.calcs, views:viewState, bronchospasm:R.bronchospasm
+      calcs:R.calcs, views:viewState, protocol:R.protocol
     }));
   }catch(e){}
 }
@@ -767,7 +749,8 @@ function loadNav(){
     var v=JSON.parse(localStorage.getItem('anestex_nav')||'null');
     if(!v) return;
     if(VIEWS.indexOf(v.tab)>=0) R.tab=v.tab;
-    R.bronchospasm=v.bronchospasm===true;
+    var protocol=v.protocol || (v.bronchospasm===true?'bronchospasm':null);
+    if(Object.prototype.hasOwnProperty.call(PROTOCOLS,protocol)) R.protocol=protocol;
     R.cat=(v.cat==='__all'||CATS.indexOf(v.cat)>=0)?v.cat:null;
     R.q=typeof v.q==='string'?v.q:'';
     R.set=SETS.find(function(set){ return set.n===v.set; })||null;
@@ -812,7 +795,7 @@ document.getElementById('backBtn').onclick=function(){
   }else if(R.tab==='sets'){
     R.set=null;
   }else if(R.tab==='emg'){
-    R.bronchospasm=false;
+    R.protocol=null;
   }
   render();
 };
@@ -839,7 +822,7 @@ function render(){
   else if(R.tab==='fav') renderFav();
   else if(R.tab==='seg') renderSeg();
   else if(R.tab==='trf') renderTrf();
-  else if(R.tab==='emg' && R.bronchospasm) renderBronchospasm();
+  else if(R.tab==='emg' && R.protocol) renderProtocol(el);
   else if(R.tab==='emg') renderEmg();
 
   renderedKey=currentViewKey();
@@ -1182,12 +1165,6 @@ function bindBol(d, CS){
 /* ================================================================
    SETS
    ================================================================ */
-function openBronchospasm(){
-  R.tab='emg';
-  R.bronchospasm=true;
-  render();
-}
-
 function renderSets(){
   var el=document.getElementById('v-sets');
   if(!R.set){
@@ -1221,9 +1198,10 @@ function renderSets(){
          '<div class="rt">'+line+'</div><div class="chev"></div></div>';
     });
     el.innerHTML=h+'</div>';
-    if(s.n==='Broncoespasmo'){
-      el.insertAdjacentHTML('afterbegin',bronchospasmLink());
-      el.querySelector('.protocol-link').onclick=openBronchospasm;
+    var protocol=Object.keys(PROTOCOLS).find(function(key){ return PROTOCOLS[key].set===s.n; });
+    if(protocol){
+      el.insertAdjacentHTML('afterbegin',protocolButton(protocol));
+      bindProtocolLinks(el);
     }
     bindDrugRows(el);
   }
@@ -1576,13 +1554,36 @@ var TRF_ACC = [
 /* ================================================================
    EMERGÊNCIA
    ================================================================ */
-function bronchospasmLink(){
-  return '<button type="button" class="protocol-link">Broncoespasmo intraoperatório</button>';
+var PROTOCOLS={
+  anaphylaxis:{title:'Anafilaxia perioperatória', header:'Anafilaxia', set:'Anafilaxia', render:renderAnaphylaxis},
+  last:{title:'Intoxicação por anestésico local (LAST)', header:'LAST', render:renderLast},
+  bronchospasm:{title:'Broncoespasmo intraoperatório', header:'Broncoespasmo', set:'Broncoespasmo', render:renderBronchospasm}
+};
+
+function protocolButton(key){
+  return '<button type="button" class="protocol-link" data-protocol="'+key+'">'+PROTOCOLS[key].title+'</button>';
+}
+
+function bindProtocolLinks(el){
+  el.querySelectorAll('button[data-protocol]').forEach(function(button){
+    button.onclick=function(){
+      R.protocol=button.dataset.protocol;
+      R.tab='emg';
+      render();
+    };
+  });
+}
+
+function renderProtocol(el){
+  var protocol=PROTOCOLS[R.protocol];
+  setHeader(protocol.header,'Emergência');
+  protocol.render(el);
+  bindProtocolLinks(el);
 }
 
 function renderEmg(){
   var el=document.getElementById('v-emg'); setHeader(null);
-  el.innerHTML=bronchospasmLink()+'<div class="card" style="padding:10px 14px"><div class="kv" style="border:none"><span>Doses para</span><span><b>'+fmt(S.peso,S.peso%1===0?0:1)+'</b> kg</span></div></div>'+
+  el.innerHTML=Object.keys(PROTOCOLS).map(protocolButton).join('')+'<div class="card" style="padding:10px 14px"><div class="kv" style="border:none"><span>Doses para</span><span><b>'+fmt(S.peso,S.peso%1===0?0:1)+'</b> kg</span></div></div>'+
     EMG.map(function(e){
       return '<details class="acc"'+(e.open?' open':'')+'><summary>'+e.t+'</summary><div class="body">'+e.f(S.peso)+'</div></details>';
     }).join('')+
@@ -1590,17 +1591,17 @@ function renderEmg(){
     'Não substitui julgamento clínico, bula, protocolo institucional nem dupla checagem.<br>'+
     'Confira sempre a apresentação real da ampola antes de administrar.<br><br>'+
     '<b>'+APP.v+'</b> · '+DB.length+' drogas · funciona sem internet · nenhum dado sai do aparelho</div>';
-  el.querySelector('.protocol-link').onclick=openBronchospasm;
+  bindProtocolLinks(el);
 }
 
-function renderBronchospasm(){
-  setHeader('Broncoespasmo','Emergência');
-  document.getElementById('v-emg').innerHTML=`
+function renderBronchospasm(el){
+  el.innerHTML=`
     <article class="protocol">
       <h1>Broncoespasmo intraoperatório</h1>
       <p class="mut sm">Adulto sob anestesia</p>
       <div class="flag d"><div><b>Broncoespasmo com hipotensão súbita ou suspeita de anafilaxia</b><br>
         Inicie adrenalina e reposição volêmica imediatamente. Suspenda o agente suspeito. A ausência de sinais cutâneos não exclui anafilaxia.</div></div>
+      ${protocolButton('anaphylaxis')}
 
       <section class="card">
         <h2>Agora</h2>
@@ -1659,6 +1660,175 @@ function renderBronchospasm(){
         <p><a href="https://doi.org/10.1186/s13613-023-01147-4" target="_blank" rel="noopener">Consenso sobre aerossóis na ventilação mecânica (2023)</a></p>
       </div></details>
     </article>`;
+}
+
+function renderAnaphylaxis(el){
+  el.innerHTML=`
+    <article class="protocol">
+      <h1>Anafilaxia perioperatória</h1>
+      <p class="mut sm">Conduta inicial para adultos · pediatria em seção própria</p>
+      <div class="flag d"><div><b>Hipotensão súbita com broncoespasmo, ou hipotensão inexplicada que não responde ao tratamento inicial.</b><br>
+        Suspeite de anafilaxia mesmo com pele normal. Adrenalina e cristaloide são prioritários.</div></div>
+
+      <section class="card">
+        <h2>Agora</h2>
+        <ol>
+          <li><b>Peça ajuda, registre a hora e pause o procedimento.</b> Interrompa a exposição aos agentes suspeitos.</li>
+          <li><b>O₂ a 100% e via aérea.</b> Considere intubação precoce se houver edema. Reduza a anestesia conforme a hemodinâmica.</li>
+          <li><b>Adrenalina IV titulada em ambiente monitorizado.</b> Adulto, dose inicial: <b>10–20 mcg</b> no grau 2 e <b>50–100 mcg</b> no grau 3. Sem acesso IV ou monitorização, <b>0,5 mg IM</b> na coxa. Reavalie e titule sem esperar a bomba.</li>
+          <li><b>Cristaloide rápido em paralelo.</b> Adulto: 500 mL no grau 2 ou 1.000 mL no grau 3. Repita pela resposta. Eleve as pernas se houver hipotensão.</li>
+          <li><b>PCR ou PAS &lt;50 mmHg no adulto anestesiado:</b> inicie compressões. Em PCR, siga o protocolo de suporte avançado institucional.</li>
+        </ol>
+      </section>
+
+      <details class="acc"><summary>Reconhecer e graduar</summary><div class="body">
+        <p>Hipotensão pode ser o único sinal. Procure broncoespasmo, aumento da pressão de via aérea, taquicardia ou bradicardia, queda da EtCO₂ e colapso. Reações a agentes IV podem começar em minutos. Outras exposições podem ter início mais tardio.</p>
+        <p>Reconstrua a sequência de antibióticos, bloqueadores neuromusculares, clorexidina, corantes, analgésicos como dipirona/AINEs, látex e coloides. Inclua exposições pouco visíveis, como produtos e dispositivos com clorexidina.</p>
+        <p><b>Ring e Messmer modificado.</b> Grau 1: pele ou mucosas. Grau 2: reação sistêmica moderada. Grau 3: colapso cardiovascular, broncoespasmo grave ou outra ameaça à vida. Grau 4: parada cardiorrespiratória. Reavalie continuamente.</p>
+      </div></details>
+
+      <details class="acc"><summary>Adrenalina no adulto · bolus IV, IM e PCR</summary><div class="body">
+        <p><b>Bolus IV titulado com monitorização · ANZAAG/ANZCA.</b> Prepare 1 mg em volume final de 10 mL de SF 0,9% (100 mcg/mL). Rotule a seringa e confira a concentração.</p>
+        <table>
+          <thead><tr><th scope="col">Gravidade</th><th scope="col">Dose IV inicial</th><th scope="col">Volume a 100 mcg/mL</th></tr></thead>
+          <tbody>
+            <tr><td>Grau 2</td><td>10–20 mcg</td><td>0,1–0,2 mL</td></tr>
+            <tr><td>Grau 3</td><td>50–100 mcg</td><td>0,5–1 mL</td></tr>
+          </tbody>
+        </table>
+        <p>Reavalie a cada 1–2 min. O cartão ANZAAG/ANZCA prevê escalonar a 50 mcg no grau 2 ou 200 mcg no grau 3 se a dose inicial for insuficiente. Monitore ECG e pressão durante a titulação.</p>
+        <p><b>IM sem acesso IV ou sem monitorização hemodinâmica:</b> 0,5 mg (0,5 mL da apresentação 1 mg/mL) na face anterolateral da coxa. Repita após 5 min se necessário enquanto obtém acesso e monitorização.</p>
+        <p><b>PCR no adulto:</b> 1 mg IV/IO conforme o protocolo institucional de PCR. Use o intervalo previsto nesse protocolo.</p>
+      </div></details>
+
+      <details class="acc"><summary>Infusão de adrenalina e volume</summary><div class="body">
+        <p>Prepare cedo se forem necessários bolus repetidos. Se a instabilidade persistir após três bolus, inicie a infusão e titule pela resposta. É possível iniciar por veia periférica calibrosa, com vigilância do acesso.</p>
+        <p><b>Cartão adulto ANZAAG/ANZCA:</b> 3 mg em volume final de 50 mL de SF (60 mcg/mL). A velocidade inicial desse preparo é <b>3 mL/h = 3 mcg/min</b>. Confirme a padronização do serviço, rotule e faça dupla checagem.</p>
+        <p><b>Conversão para qualquer preparo:</b> mL/h = dose em mcg/kg/min × peso em kg × 60 ÷ concentração em mcg/mL. Exemplo aritmético para 70 kg: a 0,05–0,1 mcg/kg/min, uma solução de <b>10 mcg/mL</b> (1 mg em 100 mL finais) corresponde a <b>21–42 mL/h</b>.</p>
+        <p>Repita cristaloide conforme perfusão e resposta. Pode ser necessário administrar vários litros ao adulto. Evite coloides na ressuscitação inicial e interrompa o coloide suspeito.</p>
+      </div></details>
+
+      <details class="acc"><summary>Pediatria · cartão ANZAAG/ANZCA</summary><div class="body">
+        <p><b>IV monitorizada:</b> dose inicial de 2 mcg/kg no quadro moderado ou 4–10 mcg/kg no quadro com risco de vida. Reavalie a cada 1–2 min e titule. A diluição pediátrica do cartão é <b>1 mg em 50 mL finais = 20 mcg/mL</b>.</p>
+        <p><b>Sem acesso IV ou monitorização:</b> use adrenalina IM na coxa. Referência por peso da ASCIA: 0,01 mg/kg (10 mcg/kg), máximo de 0,5 mg, com a apresentação 1 mg/mL. Reavalie após 5 min. Em PCR, siga o protocolo pediátrico de suporte avançado.</p>
+        <p>Cristaloide IV: 20 mL/kg em bolus, com reavaliação. Se precisar de infusão de adrenalina, o cartão pediátrico inicia a 0,1 mcg/kg/min, com titulação e monitorização.</p>
+        <p><a href="https://www.anzca.edu.au/resources/professional-documents/endorsed-guidelines/anaphylaxis-card-2-paediatric-immediate-management.pdf" target="_blank" rel="noopener">Cartão pediátrico completo · ANZAAG/ANZCA</a> · <a href="https://allergy.org.au/hp/anaphylaxis/acute-management-guidelines/" target="_blank" rel="noopener">Dose IM · ASCIA</a></p>
+      </div></details>
+
+      <details class="acc"><summary>Broncoespasmo associado</summary><div class="body">
+        <p>Mantenha a adrenalina como tratamento da anafilaxia. Adicione salbutamol pelo circuito. Se o broncoespasmo persistir, reavalie via aérea e ventilação e considere cetamina ou sulfato de magnésio 2 g IV em 20 min no adulto, com monitorização.</p>
+        ${protocolButton('bronchospasm')}
+      </div></details>
+
+      <details class="acc"><summary>Choque refratário e segunda linha</summary><div class="body">
+        <p>Confirme a retirada do gatilho, a via e a infusão de adrenalina. Reavalie volume, perfusão e diagnósticos alternativos. Considere pressão arterial invasiva, ecocardiografia e suporte intensivo precoce.</p>
+        <p><b>Choque persistente com adrenalina e volume:</b> mantenha a adrenalina e considere noradrenalina 0,05–0,5 mcg/kg/min ou vasopressina 1–2 U IV seguida de 2 U/h, conforme o cartão adulto ANZAAG/ANZCA. Em uso de betabloqueador, considere glucagon 1–2 mg IV, com reavaliação após 5 min. Acione ECMO/circulação extracorpórea se apropriado e disponível.</p>
+        <p>Corticoide tem efeito tardio. Considere em choque ou broncoespasmo refratário, após iniciar o tratamento de primeira linha. O cartão pós-crise cita hidrocortisona IV 2–4 mg/kg como opção. Para sintomas cutâneos persistentes após estabilizar, considere anti-H1 oral não sedativo. Sugamadex não é tratamento de anafilaxia por rocurônio. A evidência para azul de metileno se limita a relatos de caso.</p>
+      </div></details>
+
+      <details class="acc"><summary>Triptase e cuidados após a crise</summary><div class="body">
+        <p><b>Triptase sérica:</b> colete assim que for seguro, aproximadamente 1 h e 4 h após o início, e uma basal após pelo menos 24 h. Use tubo de soro conforme o laboratório. Pico &gt; 1,2 × basal + 2 ng/mL apoia ativação mastocitária. Resultado normal não exclui anafilaxia.</p>
+        <p>Reavalie com a equipe se é seguro prosseguir, considerando a urgência da cirurgia, a gravidade e a estabilidade. Adie cirurgia eletiva quando possível. Após reação moderada ou grave, considere vigilância em UTI por cerca de 24 h conforme evolução.</p>
+        <p>Registre agentes, horários, sinais e tratamento. Entregue relatório ao paciente e encaminhe para investigação alergológica perioperatória. Notifique suspeitas de eventos adversos a medicamentos pelo <a href="https://www.gov.br/anvisa/pt-br/assuntos/fiscalizacao-e-monitoramento/notificacoes/medicamentos-e-vacinas/profissionais" target="_blank" rel="noopener">VigiMed · Anvisa</a>.</p>
+      </div></details>
+
+      <details class="acc"><summary>Referências clínicas</summary><div class="body">
+        <p><a href="https://www.anzca.edu.au/safety-and-advocacy/standards-of-practice/perioperative-anaphylaxis-management-guidelines" target="_blank" rel="noopener">ANZAAG/ANZCA · Atendimento imediato, refratariedade e pós-crise (2022)</a></p>
+        <p><a href="https://www.anzca.edu.au/getcontentasset/0f526e72-c35f-46d7-a816-746e63f92079/80feb437-d24d-46b8-a858-4a2a28b9b970/pg69-perioperative-hypersensitivity-reactions-2025.pdf?download=1&amp;language=en" target="_blank" rel="noopener">ANZCA · Investigação de hipersensibilidade perioperatória (2025)</a></p>
+        <p><a href="https://www.scielo.br/j/rba/a/GvhpWZDtc5pcqMKqtp3YcHh/?format=html" target="_blank" rel="noopener">SBA/ASBAI · Hipersensibilidade perioperatória, parte I (2020)</a></p>
+      </div></details>
+    </article>`;
+}
+
+function renderLast(el){
+  el.innerHTML=`
+    <article class="protocol">
+      <h1>Intoxicação sistêmica por anestésico local (LAST)</h1>
+      <div class="flag d"><div><b>Lipídio 20% cedo na suspeita de LAST grave.</b><br>
+        Na PCR por LAST, use adrenalina em dose inicial reduzida (≤1 mcg/kg) e evite vasopressina. Propofol não substitui a emulsão lipídica.</div></div>
+
+      <section class="card">
+        <h2>Agora</h2>
+        <ol>
+          <li><b>Pare o anestésico local.</b> Interrompa injeções, bombas e cateteres.</li>
+          <li><b>Peça ajuda, carrinho de parada e kit de lipídio 20%.</b> Acione cedo a equipe de circulação extracorpórea ou ECMO se disponível.</li>
+          <li><b>O₂ a 100%, via aérea e acesso IV.</b> Ventile para evitar hipóxia, hipercapnia e acidose. Intube se necessário.</li>
+          <li><b>Convulsão, arritmia ou instabilidade hemodinâmica:</b> inicie lipídio precocemente. Se PCR, faça RCP e administre o lipídio em paralelo.</li>
+        </ol>
+      </section>
+
+      <details class="acc" open><summary>Emulsão lipídica 20%</summary><div class="body">
+        <table>
+          <thead><tr><th scope="col">Peso de dosagem</th><th scope="col">Bolus em 2–3 min</th><th scope="col">Infusão inicial</th></tr></thead>
+          <tbody>
+            <tr><td>Até 70 kg</td><td>1,5 mL/kg</td><td>0,25 mL/kg/min (15 mL/kg/h)</td></tr>
+            <tr><td>Acima de 70 kg</td><td>Cerca de 100 mL</td><td>Cerca de 250 mL em 15–20 min</td></tr>
+          </tbody>
+        </table>
+        <p><b>Se a instabilidade persistir:</b> repita o bolus e dobre a velocidade da infusão. O QRH orienta reavaliar a repetição aos 5 e 10 min. Continue a infusão por pelo menos 15 min após estabilização e contabilize todo o volume administrado.</p>
+        <p><b>Limite cumulativo: 12 mL/kg.</b> Exemplo pelo esquema por peso, com 70 kg: 105 mL de bolus, 17,5 mL/min (1.050 mL/h) e limite cumulativo de 840 mL.</p>
+        <label for="lastWeight">Conferir os volumes pelo peso de dosagem (kg)</label>
+        <input type="text" id="lastWeight" inputmode="decimal" autocomplete="off" placeholder="Digite o peso confirmado" aria-describedby="lastDose">
+        <p id="lastDose" role="status"></p>
+      </div></details>
+
+      <details class="acc"><summary>Reconhecer a toxicidade</summary><div class="body">
+        <p><b>SNC:</b> dormência perioral, gosto metálico, zumbido, agitação ou confusão podem preceder convulsão e coma.</p>
+        <p><b>Cardiovascular:</b> taquicardia e hipertensão iniciais podem evoluir para bradicardia, bloqueios, QRS alargado, TV/FV ou assistolia. Colapso cardiovascular pode ser a primeira manifestação, sobretudo sob anestesia geral.</p>
+        <p>O início pode ser tardio após bloqueio ou infiltração e durante infusão contínua. Idade avançada, baixa massa muscular, gestação, cardiopatia, hepatopatia e injeções em áreas vascularizadas aumentam o risco.</p>
+      </div></details>
+
+      <details class="acc"><summary>Convulsão</summary><div class="body">
+        <p><b>Primeira escolha:</b> benzodiazepínico IV em doses pequenas, tituladas, com suporte ventilatório. Se indisponível, pequenas doses de propofol podem ser consideradas quando a circulação estiver estável.</p>
+        <p>Se refratária, bloqueio neuromuscular pode facilitar a ventilação. Ele não controla a atividade convulsiva cerebral.</p>
+      </div></details>
+
+      <details class="acc"><summary>Instabilidade cardiovascular e PCR</summary><div class="body">
+        <p><b>RCP de alta qualidade e lipídio em paralelo.</b> Use dose inicial de adrenalina ≤1 mcg/kg, conforme o esquema de LAST. Evite bolus de 1 mg, vasopressina, betabloqueadores, bloqueadores de canais de cálcio e lidocaína ou procainamida como antiarrítmicos.</p>
+        <p>Considere amiodarona para arritmia ventricular. A AHA considera razoável bicarbonato de sódio em taquicardia de complexo largo com risco de vida associada à toxicidade.</p>
+        <p>A recuperação pode exigir RCP prolongada. Se refratária, considere circulação extracorpórea/ECMO precocemente, quando disponível.</p>
+      </div></details>
+
+      <details class="acc"><summary>Monitorização e registro</summary><div class="body">
+        <p>Após estabilizar, monitore por pelo menos 2 h após convulsão isolada ou 4–6 h após instabilidade cardiovascular. Encaminhe à UTI após PCR. Prolongue a vigilância se persistirem alterações.</p>
+        <p>Após lipídio, avalie sinais de pancreatite e considere amilase/lipase conforme protocolo local. Informe ao laboratório sobre a emulsão, pois pode interferir nos exames.</p>
+        <p>Registre em prontuário, acione o fluxo de segurança do serviço e notifique suspeitas de eventos adversos a medicamentos pelo <a href="https://www.gov.br/anvisa/pt-br/assuntos/fiscalizacao-e-monitoramento/notificacoes/medicamentos-e-vacinas/profissionais" target="_blank" rel="noopener">VigiMed · Anvisa</a>.</p>
+      </div></details>
+
+      <details class="acc"><summary>Prevenção</summary><div class="body">
+        <p>Use a menor dose eficaz. Confira bula e protocolo para o fármaco, a técnica, o vasoconstritor, os tetos absolutos e os fatores de risco. Considere peso magro em obesidade e ajuste em pacientes vulneráveis.</p>
+        <p><b>Referências de dose máxima em adultos (mg/kg).</b> Fonte: <a href="https://cdn.ymaws.com/www.ipsismed.org/resource/resmgr/safety/ipsis_protocol_last.pdf#page=4" target="_blank" rel="noopener">IPSIS</a>. Use o limite aplicável ao caso.</p>
+        <table>
+          <thead><tr><th scope="col">Fármaco</th><th scope="col">Sem adrenalina</th><th scope="col">Com adrenalina</th></tr></thead>
+          <tbody>
+            <tr><td>Lidocaína</td><td>4,5–5</td><td>7</td></tr>
+            <tr><td>Bupivacaína</td><td>2–2,5</td><td>3</td></tr>
+            <tr><td>Ropivacaína</td><td>3</td><td>3,5</td></tr>
+          </tbody>
+        </table>
+        <p>Para levobupivacaína, confirme a bula e o protocolo da técnica.</p>
+        <p>Some as doses de todas as fontes, incluindo a infiltração do cirurgião. Ao combinar anestésicos, as frações dos limites de cada fármaco são aditivas. Use ultrassom quando indicado, aspire e injete em alíquotas de 3–5 mL quando apropriado. Considere adrenalina como marcador de injeção intravascular.</p>
+        <p>Mantenha kit de emulsão lipídica 20% acessível onde se administram doses capazes de causar LAST.</p>
+      </div></details>
+
+      <details class="acc"><summary>Referências clínicas</summary><div class="body">
+        <p><a href="https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity" target="_blank" rel="noopener">ASRA · Checklist de LAST (2020)</a></p>
+        <p><a href="https://anaesthetists.org/Guidelines-and-publications/Guidelines/Management-of-severe-local-anaesthetic-toxicity-2023" target="_blank" rel="noopener">Association of Anaesthetists · QRH de toxicidade por anestésicos locais (2023)</a></p>
+        <p><a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation" target="_blank" rel="noopener">AHA · Ressuscitação em circunstâncias especiais (2025)</a></p>
+      </div></details>
+    </article>`;
+  var output=el.querySelector('#lastDose');
+  el.querySelector('#lastWeight').addEventListener('input',function(){
+    var weight=n(this.value);
+    if(!validWeight(weight)){
+      output.textContent=this.value.trim()?'Informe um peso entre 1 e 400 kg.':'';
+      return;
+    }
+    var initial=weight>70
+      ? 'Bolus ≈100 mL em 2–3 min. Infusão ≈250 mL em 15–20 min.'
+      : 'Bolus '+fmt(weight*1.5,2)+' mL em 2–3 min. Infusão '+fmt(weight*0.25,2)+' mL/min ('+fmt(weight*15,2)+' mL/h).';
+    output.textContent=initial+' Limite cumulativo: '+fmt(weight*12,2)+' mL.';
+  });
 }
 
 /* ================================================================
