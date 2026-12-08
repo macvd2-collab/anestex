@@ -1,86 +1,84 @@
-/* Anestex — service worker
-   Estratégia deliberada, porque isto é um app de doses:
-
-   • HTML (a página com a base de drogas): REDE PRIMEIRO, cache como rede de
-     segurança. Com internet, você recebe a correção de dose na hora — não na
-     próxima abertura. Sem internet, cai no cache e funciona igual.
-   • Ícones e manifest: cache primeiro (não mudam e não têm risco clínico).
-*/
-var CACHE = 'anestex-v15';
-var ASSETS = ['./','./index.html','./manifest.webmanifest','./icon.svg',
+/* Anestex: rede primeiro para o app, cache para abrir sem internet. */
+var CACHE = 'anestex-v17';
+var INDEX = new URL('./index.html', self.registration.scope).href;
+var ROOT = self.registration.scope;
+var ASSETS = [INDEX,'./manifest.webmanifest','./icon.svg',
               './icon-180.png','./icon-192.png','./icon-512.png'];
-var NET_TIMEOUT = 4000;   // se a rede demorar mais que isso, usa o cache
+var NET_TIMEOUT = 4000;
+
+function isAppHTML(response){
+  return response.ok && !response.redirected &&
+    (response.headers.get('content-type')||'').toLowerCase().includes('text/html');
+}
 
 self.addEventListener('install', function(e){
-  self.skipWaiting();
-  /* no-store tambem aqui: sem isso a copia guardada para o modo aviao pode vir
-     do cache HTTP do navegador e ficar ATRAS da versao que aparece online. */
-  e.waitUntil(caches.open(CACHE).then(function(c){
-    return Promise.all(ASSETS.map(function(u){
-      return fetch(u, {cache:'no-store'}).then(function(r){ return c.put(u, r); });
-    }));
-  }));
+  e.waitUntil((async function(){
+    var cache=await caches.open(CACHE);
+    await cache.addAll(ASSETS.map(function(url){ return new Request(url,{cache:'no-store'}); }));
+    if(!isAppHTML(await cache.match(INDEX))) throw new Error('Cópia offline do Anestex inválida.');
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', function(e){
-  e.waitUntil(
-    caches.keys().then(function(ks){
-      return Promise.all(ks.filter(function(k){ return k!==CACHE; })
-                          .map(function(k){ return caches.delete(k); }));
-    }).then(function(){ return self.clients.claim(); })
-  );
+  e.waitUntil((async function(){
+    var keys=await caches.keys();
+    await Promise.all(keys.filter(function(key){ return key.startsWith('anestex-v') && key!==CACHE; })
+      .map(function(key){ return caches.delete(key); }));
+    await self.clients.claim();
+  })());
 });
 
-function ehDocumento(req){
-  return req.mode === 'navigate' ||
-         (req.headers.get('accept')||'').indexOf('text/html') >= 0;
+async function fromNetwork(request){
+  var controller=new AbortController();
+  var timer=setTimeout(function(){ controller.abort(); }, NET_TIMEOUT);
+  try{
+    var response=await fetch(request,{cache:'no-store',signal:controller.signal});
+    if(isAppHTML(response)) return response;
+  }catch(e){
+    // A navegação usa a cópia local quando a rede falha.
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+async function fromCache(request){
+  try{
+    var cache=await caches.open(CACHE);
+    return await cache.match(request);
+  }catch(e){
+    // O armazenamento pode estar indisponível.
+  }
 }
 
 self.addEventListener('fetch', function(e){
-  var req = e.request;
-  if(req.method !== 'GET') return;
+  var req=e.request;
+  if(req.method!=='GET') return;
 
-  if(ehDocumento(req)){
-    /* rede primeiro, com prazo — offline cai no cache sem demora perceptível */
-    e.respondWith(
-      new Promise(function(resolve){
-        var pronto = false;
-        var prazo = setTimeout(function(){
-          if(!pronto){ caches.match('./index.html').then(function(c){ if(c) resolve(c); }); }
-        }, NET_TIMEOUT);
-
-        /* no-store: ignora o cache HTTP do navegador. O GitHub Pages manda
-           cache-control max-age=600, o que faria uma correcao de dose demorar
-           ate 10 min para aparecer mesmo com rede disponivel. */
-        fetch(req.url, {cache:'no-store'}).then(function(res){
-          pronto = true; clearTimeout(prazo);
-          var copia = res.clone();
-          caches.open(CACHE).then(function(c){
-            c.put('./index.html', copia);
-            try{ c.put(req, res.clone()); }catch(x){}
-          });
-          resolve(res);
-        }).catch(function(){
-          pronto = true; clearTimeout(prazo);
-          caches.match('./index.html').then(function(c){
-            resolve(c || new Response('Anestex indisponível e sem cópia local.',
-                    {status:503, headers:{'Content-Type':'text/plain; charset=utf-8'}}));
-          });
-        });
-      })
-    );
+  var url=new URL(req.url);
+  url.search='';
+  if(req.mode==='navigate' && (url.href===ROOT || url.href===INDEX)){
+    var network=fromNetwork(req);
+    e.waitUntil(network.then(async function(response){
+      if(!response) return;
+      try{
+        var copy=response.clone();
+        var cache=await caches.open(CACHE);
+        await cache.put(INDEX,copy);
+      }catch(e){}
+    }));
+    e.respondWith(network.then(async function(response){
+      return response || await fromCache(INDEX) || new Response(
+        'Anestex indisponível e sem cópia local. Conecte-se à internet e tente novamente.',
+        {status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}}
+      );
+    }));
     return;
   }
 
-  /* demais arquivos: cache primeiro */
-  e.respondWith(
-    caches.match(req).then(function(hit){
-      if(hit) return hit;
-      return fetch(req).then(function(res){
-        var copia = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copia); });
-        return res;
-      }).catch(function(){ return caches.match('./index.html'); });
-    })
-  );
+  if(req.mode!=='navigate' && ASSETS.some(function(asset){
+    return new URL(asset,ROOT).href===req.url;
+  })){
+    e.respondWith(fromCache(req).then(function(hit){ return hit || fetch(req); }));
+  }
 });
