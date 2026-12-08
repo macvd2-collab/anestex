@@ -636,7 +636,7 @@ var EMG = [
 /* VERSAO — mantenha igual ao CACHE do sw.js. Aparece no rodape da aba
    Seguranca para dar para saber, olhando o aparelho, se ele esta na
    versao corrigida ou numa copia velha presa no cache. */
-var APP = {v:'v20', data:'08/dez/2026'};
+var APP = {v:'v21', data:'08/dez/2026'};
 
 var S = {peso:70, altura:170, sexo:'M', gtt:20, fav:[], hbIni:12, hbMin:7, pesoTs:0};
 try{ Object.assign(S, JSON.parse(localStorage.getItem('anestex')||'{}')); }catch(e){}
@@ -1669,7 +1669,7 @@ function renderBronchospasm(el){
           </tbody>
         </table>
         <ul>
-          <li><b>Inicie em 0,02–0,05 mcg/kg/min.</b> Titule a cada 3–5 min pela mecânica ventilatória e pela resposta hemodinâmica. Ao melhorar, reduza gradualmente até desligar.</li>
+          <li><b>Inicie em 0,02–0,05 mcg/kg/min.</b> Titule a cada 3–5 min pela mecânica ventilatória e pela resposta hemodinâmica, <b>até 0,1 mcg/kg/min neste esquema de broncoespasmo isolado</b>. Ao melhorar, reduza gradualmente até desligar.</li>
           <li>Use linha exclusiva ou conexão em Y bem próxima ao cateter. Veia periférica calibrosa por curto período, sob vigilância. Para infusão prolongada, use acesso central.</li>
         </ul>
 
@@ -1708,6 +1708,7 @@ function renderBronchospasm(el){
       <details class="acc"><summary>Referências clínicas</summary><div class="body">
         <p><a href="https://anaesthetists.org/Guidelines-and-publications/Quick-reference-handbook/PDF-version" target="_blank" rel="noopener">Association of Anaesthetists · QRH, seção 3-4 Bronchospasm (2023)</a></p>
         <p><a href="https://www.anzca.edu.au/safety-and-advocacy/standards-of-practice/perioperative-anaphylaxis-management-guidelines" target="_blank" rel="noopener">ANZAAG/ANZCA · Anafilaxia perioperatória (2022)</a></p>
+        <p><a href="https://www.openanesthesia.org/wp-content/uploads/2024/12/19/SIMOM-39-Bronchospasm-11.22.pdf#page=3" target="_blank" rel="noopener">OpenAnesthesia · Faixa de infusão em simulação obstétrica</a></p>
         <p><a href="https://doi.org/10.31480/2330-4871/112" target="_blank" rel="noopener">Bohringer et al. · Broncoespasmo perioperatório (2020)</a></p>
         <p><a href="https://doi.org/10.1186/s13613-023-01147-4" target="_blank" rel="noopener">Consenso sobre aerossóis na ventilação mecânica (2023)</a></p>
         <p><a href="https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=188" target="_blank" rel="noopener">GINA · Corticoides na exacerbação asmática (2026)</a></p>
