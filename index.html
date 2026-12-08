@@ -636,7 +636,7 @@ var EMG = [
 /* VERSAO — mantenha igual ao CACHE do sw.js. Aparece no rodape da aba
    Seguranca para dar para saber, olhando o aparelho, se ele esta na
    versao corrigida ou numa copia velha presa no cache. */
-var APP = {v:'v21', data:'08/dez/2026'};
+var APP = {v:'v22', data:'08/dez/2026'};
 
 var S = {peso:70, altura:170, sexo:'M', gtt:20, fav:[], hbIni:12, hbMin:7, pesoTs:0};
 try{ Object.assign(S, JSON.parse(localStorage.getItem('anestex')||'{}')); }catch(e){}
@@ -1644,34 +1644,45 @@ function renderBronchospasm(el){
 
       <section class="card">
         <h2>4. Adrenalina IV · bolus e infusão</h2>
-        <div class="flag d"><div><b>Este esquema de bolus e bomba é para broncoespasmo grave isolado.</b> Se houver suspeita de anafilaxia, use de imediato as doses da reação, ao fim desta seção.</div></div>
+        <div class="flag d"><div><b>Este esquema é para broncoespasmo grave isolado.</b> Na suspeita de anafilaxia, siga de imediato o protocolo específico.</div></div>
+        <button type="button" class="protocol-link" data-protocol="anaphylaxis">Abrir protocolo de anafilaxia</button>
 
         <h3>Fase 1 · Bolus para obter resposta</h3>
-        <ol>
-          <li><b>10 mcg IV</b> = <b>1 mL</b> da solução de 1 mg em 100 mL finais de SF (10 mcg/mL). Confirme a concentração e rotule a seringa de bolus.</li>
-          <li><b>Reavalie em 1–2 min:</b> pressão de pico, curva da capnografia, SpO₂ e frequência cardíaca.</li>
-          <li>Se a resposta for insuficiente, repita. Pode titular para <b>20 mcg</b> (2 mL) e depois até <b>50 mcg</b> (5 mL), conforme resposta e frequência cardíaca. Monitore ECG e pressão arterial.</li>
-        </ol>
-        <div class="flag w"><div><b>Idoso ou coronariopata:</b> no broncoespasmo isolado, comece com 10 mcg e vigie alterações de ST.</div></div>
+        <p><b>5–10 mcg IV por aplicação</b> (0,5–1 mL da solução de 10 mcg/mL). Confirme a concentração e rotule a seringa.</p>
+        <p>Reavalie pressão de pico, volume corrente, capnografia, SpO₂, pressão arterial e ritmo cardíaco. Se necessário, o manual de Stanford descreve repetir a cada <b>3–5 min</b>, escalonando conforme a resposta.</p>
 
         <h3>Quando passar para a bomba</h3>
-        <p>Prepare a bomba quando começar a precisar de bolus repetidos. Inicie a infusão se o efeito do bolus passar e o broncoespasmo voltar, ou se já foram necessários <b>2–3 bolus</b> e a resposta segue insuficiente. O bolus inicial dá o efeito rápido. A bomba sustenta esse efeito.</p>
+        <ul>
+          <li><b>Melhora sustentada:</b> suspenda os bolus e siga monitorando.</li>
+          <li><b>Melhora transitória com necessidade de repetir bolus:</b> considere a infusão para sustentar a resposta.</li>
+          <li><b>Pouca ou nenhuma melhora:</b> reavalie tubo, circuito, auto-PEEP e diagnóstico antes de seguir escalando.</li>
+        </ul>
 
         <h3>Fase 2 · Infusão para sustentar a resposta</h3>
-        <p>Use a <b>mesma concentração</b> do bolus, 1 mg em 100 mL finais de SF = <b>10 mcg/mL</b>, em preparo identificado para a bomba. Confira a concentração antes de programar.</p>
-        <p><b>mL/h = dose em mcg/kg/min × peso em kg × 6.</b></p>
+        <ul>
+          <li><b>0,02 mcg/kg/min</b> · início pelo extremo baixo deste esquema.</li>
+          <li><b>0,05 mcg/kg/min</b> · referência de titulação se a resposta for insuficiente.</li>
+          <li><b>0,1 mcg/kg/min</b> · teto deste esquema de broncoespasmo isolado.</li>
+        </ul>
+        <p>Ajuste pela ventilação, pressão arterial e ritmo. Se já houver resposta na dose menor, mantenha a menor dose eficaz. Ao melhorar, reduza gradualmente até desligar.</p>
+        <h3>Programação da bomba · solução de 10 mcg/mL</h3>
+        <p>Prepare <b>1 mg em 100 mL finais de SF</b> e confira a concentração. mL/h = dose em mcg/kg/min × peso em kg × 6.</p>
         <table aria-label="Velocidades da bomba para adrenalina a 10 mcg/mL">
           <thead><tr><th scope="col">Dose (mcg/kg/min)</th><th scope="col">60 kg</th><th scope="col">70 kg</th><th scope="col">80 kg</th></tr></thead>
           <tbody>
-            <tr><th scope="row">0,02 · início</th><td>7,2 mL/h</td><td>8,4 mL/h</td><td>9,6 mL/h</td></tr>
+            <tr><th scope="row">0,02</th><td>7,2 mL/h</td><td>8,4 mL/h</td><td>9,6 mL/h</td></tr>
             <tr><th scope="row">0,05</th><td>18 mL/h</td><td>21 mL/h</td><td>24 mL/h</td></tr>
-            <tr><th scope="row">0,1 · teto deste esquema</th><td>36 mL/h</td><td>42 mL/h</td><td>48 mL/h</td></tr>
+            <tr><th scope="row">0,1</th><td>36 mL/h</td><td>42 mL/h</td><td>48 mL/h</td></tr>
           </tbody>
         </table>
-        <ul>
-          <li><b>Inicie em 0,02–0,05 mcg/kg/min.</b> Titule a cada 3–5 min pela mecânica ventilatória e pela resposta hemodinâmica, <b>até 0,1 mcg/kg/min neste esquema de broncoespasmo isolado</b>. Ao melhorar, reduza gradualmente até desligar.</li>
-          <li>Use linha exclusiva ou conexão em Y bem próxima ao cateter. Veia periférica calibrosa por curto período, sob vigilância. Para infusão prolongada, use acesso central.</li>
-        </ul>
+        <p>Use linha exclusiva ou conexão em Y próxima ao cateter. Se iniciar por veia periférica calibrosa, vigie o acesso. Para infusão prolongada, use acesso central.</p>
+
+        <details class="acc"><summary>Base das doses</summary><div class="body">
+          <p>O manual de Stanford descreve o bolus IV e sua repetição no broncoespasmo grave. A faixa de infusão deste esquema se apoia em material de simulação obstétrica. A evidência direta para uma faixa inicial padrão de infusão em adultos com broncoespasmo isolado é limitada.</p>
+          <p><a href="https://web.stanford.edu/dept/anesthesia/em/epic-manual.pdf" target="_blank" rel="noopener">Stanford · Manual de Emergências</a> ·
+          <a href="https://www.openanesthesia.org/wp-content/uploads/2024/12/19/SIMOM-39-Bronchospasm-11.22.pdf#page=3" target="_blank" rel="noopener">OpenAnesthesia · Simulação obstétrica</a> ·
+          <a href="https://bjanaesthesia.org/article/S0007091217338655/pdf#page=7" target="_blank" rel="noopener">Woods e Sladen · BJA</a></p>
+        </div></details>
 
         <details class="acc"><summary>Outras concentrações para infusão</summary><div class="body">
           <ul>
@@ -1702,7 +1713,7 @@ function renderBronchospasm(el){
 
       <section class="card">
         <h2>Resumo</h2>
-        <p>Excluir causa mecânica → FiO₂ a 100% e aprofundar → salbutamol com técnica correta → adrenalina 10 mcg titulada no broncoespasmo isolado refratário → cetamina, magnésio e corticoide como adjuvantes.</p>
+        <p>Excluir causa mecânica → FiO₂ a 100% e aprofundar → salbutamol com técnica correta → adrenalina IV titulada no broncoespasmo isolado refratário → cetamina, magnésio e corticoide como adjuvantes.</p>
       </section>
 
       <details class="acc"><summary>Referências clínicas</summary><div class="body">
